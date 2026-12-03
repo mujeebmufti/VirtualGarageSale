@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/nextAlarm"
+            style="@style/Card"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView style="@style/Header" android:text="Location" />
+        <TextView android:id="@+id/locationText" style="@style/Body" />
+        <Button android:id="@+id/btnLocate" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Use my current location" />
+
+        <TextView style="@style/Header" android:text="Suhoor ends at" />
+        <RadioGroup android:id="@+id/endByGroup" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="horizontal">
+            <RadioButton android:id="@+id/rbFajr" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="Fajr" />
+            <RadioButton android:id="@+id/rbImsak" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginStart="24dp"
+                android:text="Imsak" />
+        </RadioGroup>
+        <LinearLayout android:id="@+id/imsakRow" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center_vertical">
+            <TextView style="@style/Body" android:layout_width="0dp" android:layout_weight="1"
+                android:text="Imsak is this many minutes before Fajr" />
+            <EditText android:id="@+id/imsakMinutes" android:layout_width="80dp"
+                android:layout_height="wrap_content" android:inputType="number"
+                android:gravity="center" />
+        </LinearLayout>
+
+        <TextView style="@style/Header" android:text="Fajr calculation method" />
+        <Spinner android:id="@+id/methodSpinner" android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView style="@style/Header" android:text="Time I need to prepare suhoor" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <EditText android:id="@+id/prepMinutes" android:layout_width="100dp"
+                android:layout_height="wrap_content" android:inputType="number"
+                android:gravity="center" android:textSize="20sp" />
+            <TextView style="@style/Body" android:text=" minutes" />
+        </LinearLayout>
+
+        <TextView style="@style/Header" android:text="When to ring" />
+        <Switch android:id="@+id/swEnabled" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="Alarm on" />
+        <Switch android:id="@+id/swRamadanOnly" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:text="Only during Ramadan (off = every day, e.g. for other fasts)" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center_vertical">
+            <TextView style="@style/Body" android:layout_width="0dp" android:layout_weight="1"
+                android:text="Ramadan start adjustment (local moon sighting)" />
+            <Spinner android:id="@+id/offsetSpinner" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <Button android:id="@+id/btnSave" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="20dp"
+            android:text="Save" />
+
+        <TextView style="@style/Header" android:text="Next 7 days" />
+        <TextView android:id="@+id/schedule" style="@style/Body"
+            android:fontFamily="monospace" android:textSize="13sp" />
+
+        <TextView android:id="@+id/warnings" style="@style/Body"
+            android:layout_marginTop="16dp" android:textColor="#C62828" />
+    </LinearLayout>
+</ScrollView>
